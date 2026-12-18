@@ -1,0 +1,23 @@
+# WARNING: development/testing only. Never seal production OpenBao data with this service.
+image:
+  repository: ghcr.io/xelef2000/azurekv-emulator
+  tag: "" # Defaults to Chart.appVersion
+  pullPolicy: IfNotPresent
+imagePullSecrets: []
+# Empty uses https://<release-name>.<namespace>.svc.cluster.local:8443.
+# Set before first start; persisted certificates are not regenerated on hostname changes.
+publicUrl: ""
+keyName: openbao
+# Optional existing Secret with AZUREKV_TOKEN and IDENTITY_HEADER keys.
+# Otherwise the emulator uses publicly known development credentials.
+existingSecret: ""
+persistence:
+  enabled: true
+  size: 1Gi
+  storageClass: ""
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    memory: 256Mi

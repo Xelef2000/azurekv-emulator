@@ -1,0 +1,14 @@
+WARNING: This is a development emulator with public default credentials.
+Never expose it publicly or use it to seal production OpenBao data.
+
+HTTPS API: {{ .Values.publicUrl | default (printf "https://%s.%s.svc.cluster.local:8443" .Release.Name .Release.Namespace) }}
+IDENTITY_ENDPOINT=http://{{ .Release.Name }}.{{ .Release.Namespace }}.svc.cluster.local:8081/metadata/identity/oauth2/token
+Default IDENTITY_HEADER=local-emulator-identity (unless existingSecret overrides it).
+
+Copy /data/tls.crt from the pod and mount it in OpenBao; set SSL_CERT_FILE there.
+See docs/kubernetes.md for the Azure seal configuration and certificate instructions.
+{{- if .Values.persistence.enabled }}
+The state PVC is retained after uninstall. Back it up and preserve old key versions.
+{{- else }}
+WARNING: persistence is disabled. Replacing the pod loses keys and prevents unsealing.
+{{- end }}

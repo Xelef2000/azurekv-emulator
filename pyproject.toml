@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "azurekv-emulator"
+version = "0.1.0"
+description = "Development-only Azure Key Vault seal API emulator for OpenBao"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["cryptography>=42"]
+
+[project.urls]
+Repository = "https://github.com/Xelef2000/azurekv-emulator"
+Documentation = "https://github.com/Xelef2000/azurekv-emulator#readme"
+
+[project.scripts]
+azurekv-emulator = "azurekv_emulator.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,7 @@
+*
+!Dockerfile
+!pyproject.toml
+!README.md
+!src/
+!src/azurekv_emulator/
+!src/azurekv_emulator/*.py

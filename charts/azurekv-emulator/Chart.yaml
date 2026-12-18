@@ -1,0 +1,9 @@
+apiVersion: v2
+name: azurekv-emulator
+description: Development-only Azure Key Vault seal emulator for OpenBao; not for production
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+home: https://github.com/Xelef2000/azurekv-emulator
+sources:
+  - https://github.com/Xelef2000/azurekv-emulator
